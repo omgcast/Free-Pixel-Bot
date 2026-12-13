@@ -207,12 +207,12 @@ def bot_loop():
     with mss.mss() as sct:
         while True:
             if not state["running"]:
-                time.sleep(0.1)
+                time.sleep(0.05)
                 continue
 
             origin = get_wow_coords()
             if not origin:
-                time.sleep(0.25)
+                time.sleep(0.05)
                 continue
 
             now = time.perf_counter()
@@ -229,50 +229,56 @@ def bot_loop():
                 img = np.array(sct.grab(mon))
                 _, g, r = img[0, 0][:3]
             except Exception:
-                time.sleep(0.01)
+                time.sleep(0.005)
                 continue
 
-            if r > 60 or r == 0:
-                state["last_key"] = None
-                time.sleep(0.01)
+            r_val = int(r)
+            g_val = int(g)
+
+            # r == 0 или r > len(KEYS_LIST) означает отсутствие валидного кода клавиши
+            if r_val == 0 or r_val > len(KEYS_LIST):
+                time.sleep(0.005)
                 continue
 
-            key_name = KEYS_MAP.get(int(r))
-            if key_name and (key_name != state["last_key"] or now >= state["unlock_time"]):
-                r_lo = safe_float(r_min_entry.get(), 0.03)
-                r_hi = safe_float(r_max_entry.get(), 0.07)
-                if r_hi < r_lo:
-                    r_hi = r_lo
-                time.sleep(max(0.0, random.uniform(r_lo, r_hi)))
+            key_name = KEYS_MAP.get(r_val)
+            if not key_name:
+                time.sleep(0.005)
+                continue
 
-                if not state["running"]:
-                    continue
+            r_lo = safe_float(r_min_entry.get(), 0.03)
+            r_hi = safe_float(r_max_entry.get(), 0.07)
+            if r_hi < r_lo:
+                r_hi = r_lo
+            time.sleep(max(0.0, random.uniform(r_lo, r_hi)))
 
-                mods = MODS_MAP.get(int(g), [])
-                m_list = mods if isinstance(mods, list) else ([mods] if mods else [])
+            if not state["running"]:
+                continue
 
-                for m in m_list:
-                    PressKey(m)
+            mods = MODS_MAP.get(g_val, [])
+            m_list = mods if isinstance(mods, list) else ([mods] if mods else [])
 
-                PressKey(key_name)
-                p_lo = safe_float(p_min_entry.get(), 0.03)
-                p_hi = safe_float(p_max_entry.get(), 0.06)
-                if p_hi < p_lo:
-                    p_hi = p_lo
-                time.sleep(max(0.005, random.uniform(p_lo, p_hi)))
-                ReleaseKey(key_name)
+            for m in m_list:
+                PressKey(m)
 
-                for m in reversed(m_list):
-                    ReleaseKey(m)
+            PressKey(key_name)
+            p_lo = safe_float(p_min_entry.get(), 0.03)
+            p_hi = safe_float(p_max_entry.get(), 0.06)
+            if p_hi < p_lo:
+                p_hi = p_lo
+            time.sleep(max(0.005, random.uniform(p_lo, p_hi)))
+            ReleaseKey(key_name)
 
-                g_lo = safe_float(g_min_entry.get(), 0.1)
-                g_hi = safe_float(g_max_entry.get(), 0.2)
-                if g_hi < g_lo:
-                    g_hi = g_lo
-                safety_sec = max(0.0, safe_float(safety_entry.get(), 50.0) / 1000.0)
+            for m in reversed(m_list):
+                ReleaseKey(m)
 
-                state["last_key"] = key_name
-                state["unlock_time"] = time.perf_counter() + max(0.0, random.uniform(g_lo, g_hi)) + safety_sec
+            g_lo = safe_float(g_min_entry.get(), 0.1)
+            g_hi = safe_float(g_max_entry.get(), 0.2)
+            if g_hi < g_lo:
+                g_hi = g_lo
+            safety_sec = max(0.0, safe_float(safety_entry.get(), 50.0) / 1000.0)
+
+            state["last_key"] = key_name
+            state["unlock_time"] = time.perf_counter() + max(0.0, random.uniform(g_lo, g_hi)) + safety_sec
 
 
 def update_status_ui():
