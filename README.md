@@ -1,4 +1,4 @@
-#Nekit Pixel Bot — Free WoW Auto Rotation Bot
+#Free Pixel Bot — Free WoW Auto Rotation Bot
  ### Disclaimer
 
 *This software is for educational purposes only. Use on private servers or official realms is at your own risk. Automation tools may violate Blizzard's Terms of Service.*
@@ -8,7 +8,7 @@
 
 *Данное программное обеспечение предназначено исключительно для образовательных целей. Использование на частных серверах или официальных игровых мирах осуществляется на ваш собственный риск. Инструменты автоматизации могут нарушать Условия предоставления услуг Blizzard.* 
 
-# Nekit Pixel Bot (Hekili based)
+# Free Pixel Bot (Hekili based)
 
 [ **English** ](#-english) | [ **Русский** ](#-русский)
 
@@ -39,7 +39,7 @@ Added support/preset for **Midnight 12.0.7** using **JustAC (Just Assisted Comba
 4. Bind your spells to standard keys: `1`-`9`, `0`, `-`, `=`, `F1`...
 
 #### 2. Running the Bot
-1. Download the latest [**Release**](https://github.com/omgcast/Nekit-Pixel-Bot/releases) or `python main.py`.
+1. Download the latest [**Release**](https://github.com/omgcast/Free-Pixel-Bot/releases) or `python main.py`.
 2. Run as **Administrator**.
 3. Set **X: 0, Y: 0** in the bot (matches the pixel in top-left corner).
 4. Press **F6** (default) to toggle ON/OFF.
@@ -74,7 +74,7 @@ Added support/preset for **Midnight 12.0.7** using **JustAC (Just Assisted Comba
 4. Бинды способностей должны быть стандартными: `1`-`9`, `0`, `-`, `=`, `F1`...
 
 #### 2. Запуск бота
-1. Скачайте последний [**Релиз**](https://github.com/omgcast/Nekit-Pixel-Bot/releases) или запустите `python main.py`.
+1. Скачайте последний [**Релиз**](https://github.com/omgcast/Free-Pixel-Bot/releases) или запустите `python main.py`.
 2. Запустите от имени **Администратора**.
 3. В программе выставьте координаты **X: 0, Y: 0** (пиксель в левом верхнем углу).
 4. Нажмите **F6** (по умолчанию) для включения/выключения.
