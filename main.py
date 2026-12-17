@@ -63,44 +63,47 @@ def ReleaseKey(key_name):
 PROFILES_DIR = "profiles"
 
 THEMES = {
-    "pink": {
-        "bg": "#2a2226",
-        "panel_bg": "#211a1d",
-        "accent": "#df6288",
-        "accent_hover": "#c45476",
-        "entry_bg": "#35292f",
-        "border": "#5c414d",
-        "text": "#ffffff",
-        "muted": "#9f8691",
-        "hotkey": "#83c5e5",
-        "status_off": "#f05656",
-        "status_on": "#56f068",
-    },
     "dark": {
-        "bg": "#121417",
-        "panel_bg": "#0e1013",
-        "accent": "#4ea8de",
-        "accent_hover": "#3a8ec2",
-        "entry_bg": "#1a1d23",
-        "border": "#2d343e",
-        "text": "#ffffff",
-        "muted": "#8b949e",
+        "bg": "#0b0d10",
+        "panel_bg": "#14171c",
+        "card_border": "#262c36",
+        "accent": "#1f6feb",
+        "accent_hover": "#388bfd",
+        "entry_bg": "#1a1e24",
+        "border": "#30363d",
+        "text": "#e6edf3",
+        "muted": "#7d8590",
         "hotkey": "#79c0ff",
-        "status_off": "#f05656",
-        "status_on": "#56f068",
+        "status_off": "#f85149",
+        "status_on": "#3fb950",
     },
     "light": {
-        "bg": "#eef2f5",
-        "panel_bg": "#dfe5ec",
+        "bg": "#eef2f6",
+        "panel_bg": "#ffffff",
+        "card_border": "#cbd5e1",
         "accent": "#2563eb",
         "accent_hover": "#1d4ed8",
         "entry_bg": "#ffffff",
         "border": "#cbd5e1",
         "text": "#0f172a",
-        "muted": "#475569",
-        "hotkey": "#0284c7",
+        "muted": "#64748b",
+        "hotkey": "#2563eb",
         "status_off": "#dc2626",
         "status_on": "#16a34a",
+    },
+    "pink": {
+        "bg": "#181215",
+        "panel_bg": "#231b1f",
+        "card_border": "#4a353f",
+        "accent": "#df6288",
+        "accent_hover": "#c45476",
+        "entry_bg": "#2e2328",
+        "border": "#5c414d",
+        "text": "#ffffff",
+        "muted": "#a88b97",
+        "hotkey": "#83c5e5",
+        "status_off": "#f05656",
+        "status_on": "#56f068",
     },
 }
 
@@ -110,18 +113,12 @@ LOCALES = {
         "sec_capture": "1. ЗАХВАТ ЭКРАНА",
         "sec_control": "2. УПРАВЛЕНИЕ",
         "sec_timings": "3. ТАЙМИНГИ (СЕК)",
-        "sec_profile": "4. ПРОФИЛЬ",
-        "lbl_x": "X",
-        "lbl_y": "Y",
-        "lbl_hotkey": "Старт/Стоп",
+        "lbl_hotkey": "HOTKEY",
         "lbl_reaction": "Реакция",
         "lbl_press": "Нажатие",
         "lbl_gcd": "ГКД",
-        "lbl_safety": "Защита (мс)",
-        "lbl_min": "Min",
-        "lbl_max": "Max",
-        "btn_load": "Загрузить",
-        "btn_save": "Сохранить",
+        "lbl_safety": "Защита",
+        "btn_save": "СОХРАНИТЬ КАК...",
         "status_off": "BOT STOPPED",
         "status_on": "BOT ACTIVE",
         "wait_key": "[...]",
@@ -137,22 +134,16 @@ LOCALES = {
         "sec_capture": "1. SCREEN CAPTURE",
         "sec_control": "2. CONTROL",
         "sec_timings": "3. TIMINGS (SEC)",
-        "sec_profile": "4. PROFILE",
-        "lbl_x": "X",
-        "lbl_y": "Y",
-        "lbl_hotkey": "Start/Stop",
+        "lbl_hotkey": "HOTKEY",
         "lbl_reaction": "Reaction",
         "lbl_press": "Press",
         "lbl_gcd": "GCD",
-        "lbl_safety": "Safety (ms)",
-        "lbl_min": "Min",
-        "lbl_max": "Max",
-        "btn_load": "Load",
-        "btn_save": "Save",
+        "lbl_safety": "Safety",
+        "btn_save": "SAVE AS...",
         "status_off": "BOT STOPPED",
         "status_on": "BOT ACTIVE",
         "wait_key": "[...]",
-        "h_cap": "Pixel coordinates (X, Y) relative to the WoW client area.",
+        "h_cap": "X, Y coordinates relative to WoW window.",
         "h_ctrl": "Start/Stop toggle hotkey.",
         "h_react": "Delay before pressing the key.",
         "h_pr": "Key hold duration.",
@@ -166,9 +157,9 @@ state = {
     "hotkey": "f6",
     "unlock_time": 0.0,
     "last_key": None,
-    "lang": "RU",
-    "theme": "pink",
-    "current_profile": "default",
+    "lang": "EN",
+    "theme": "dark",
+    "current_profile": "Profile",
 }
 
 
@@ -235,7 +226,6 @@ def bot_loop():
             r_val = int(r)
             g_val = int(g)
 
-            # r == 0 или r > len(KEYS_LIST) означает отсутствие валидного кода клавиши
             if r_val == 0 or r_val > len(KEYS_LIST):
                 time.sleep(0.005)
                 continue
@@ -245,8 +235,8 @@ def bot_loop():
                 time.sleep(0.005)
                 continue
 
-            r_lo = safe_float(r_min_entry.get(), 0.03)
-            r_hi = safe_float(r_max_entry.get(), 0.07)
+            r_lo = safe_float(r_min_entry.get(), 0.14)
+            r_hi = safe_float(r_max_entry.get(), 0.24)
             if r_hi < r_lo:
                 r_hi = r_lo
             time.sleep(max(0.0, random.uniform(r_lo, r_hi)))
@@ -261,8 +251,8 @@ def bot_loop():
                 PressKey(m)
 
             PressKey(key_name)
-            p_lo = safe_float(p_min_entry.get(), 0.03)
-            p_hi = safe_float(p_max_entry.get(), 0.06)
+            p_lo = safe_float(p_min_entry.get(), 0.06)
+            p_hi = safe_float(p_max_entry.get(), 0.11)
             if p_hi < p_lo:
                 p_hi = p_lo
             time.sleep(max(0.005, random.uniform(p_lo, p_hi)))
@@ -271,11 +261,11 @@ def bot_loop():
             for m in reversed(m_list):
                 ReleaseKey(m)
 
-            g_lo = safe_float(g_min_entry.get(), 0.1)
-            g_hi = safe_float(g_max_entry.get(), 0.2)
+            g_lo = safe_float(g_min_entry.get(), 0.65)
+            g_hi = safe_float(g_max_entry.get(), 0.85)
             if g_hi < g_lo:
                 g_hi = g_lo
-            safety_sec = max(0.0, safe_float(safety_entry.get(), 50.0) / 1000.0)
+            safety_sec = max(0.0, safe_float(safety_entry.get(), 75.0) / 1000.0)
 
             state["last_key"] = key_name
             state["unlock_time"] = time.perf_counter() + max(0.0, random.uniform(g_lo, g_hi)) + safety_sec
@@ -307,7 +297,7 @@ def apply_hotkey():
 
 def record_hotkey():
     l = LOCALES[state["lang"]]
-    hotkey_btn.config(text=l["wait_key"])
+    hotkey_btn.config(text=f"{l['lbl_hotkey']}: {l['wait_key']}")
 
     def wait_for_key():
         event = keyboard.read_event(suppress=True)
@@ -316,7 +306,7 @@ def record_hotkey():
         key_name = event.name
         time.sleep(0.15)
         state["hotkey"] = key_name
-        root.after(0, lambda: hotkey_btn.config(text=f"[{key_name.upper()}]"))
+        root.after(0, lambda: hotkey_btn.config(text=f"{l['lbl_hotkey']}: [{key_name.upper()}]"))
         root.after(0, apply_hotkey)
 
     threading.Thread(target=wait_for_key, daemon=True).start()
@@ -329,7 +319,7 @@ def set_entry_value(entry, val):
 
 def save_profile_dialog():
     os.makedirs(PROFILES_DIR, exist_ok=True)
-    initial_file = f"{state['current_profile']}.json"
+    initial_file = f"{state['current_profile']}.json" if state["current_profile"] != "Profile" else "profile.json"
     file_path = filedialog.asksaveasfilename(
         initialdir=PROFILES_DIR,
         initialfile=initial_file,
@@ -374,13 +364,13 @@ def apply_profile_data(data, profile_name=None):
     cfg = data.get("cfg", {})
     set_entry_value(x_entry, cfg.get("x", "1"))
     set_entry_value(y_entry, cfg.get("y", "1"))
-    set_entry_value(r_min_entry, cfg.get("r_min", "0.03"))
-    set_entry_value(r_max_entry, cfg.get("r_max", "0.07"))
-    set_entry_value(p_min_entry, cfg.get("p_min", "0.03"))
-    set_entry_value(p_max_entry, cfg.get("p_max", "0.06"))
-    set_entry_value(g_min_entry, cfg.get("g_min", "0.1"))
-    set_entry_value(g_max_entry, cfg.get("g_max", "0.2"))
-    set_entry_value(safety_entry, cfg.get("safety", "50"))
+    set_entry_value(r_min_entry, cfg.get("r_min", "0.14"))
+    set_entry_value(r_max_entry, cfg.get("r_max", "0.24"))
+    set_entry_value(p_min_entry, cfg.get("p_min", "0.06"))
+    set_entry_value(p_max_entry, cfg.get("p_max", "0.11"))
+    set_entry_value(g_min_entry, cfg.get("g_min", "0.65"))
+    set_entry_value(g_max_entry, cfg.get("g_max", "0.85"))
+    set_entry_value(safety_entry, cfg.get("safety", "75"))
 
     apply_hotkey()
     apply_theme_and_lang()
@@ -406,7 +396,7 @@ def load_profile_dialog():
 
 def on_combo_select(event=None):
     name = profile_combo.get().strip()
-    if not name:
+    if not name or name == "Profile":
         return
     path = os.path.join(PROFILES_DIR, f"{name}.json")
     if os.path.exists(path):
@@ -429,9 +419,11 @@ def refresh_profile_combo():
     if state["current_profile"] in files:
         profile_combo.set(state["current_profile"])
     elif files:
+        state["current_profile"] = files[0]
         profile_combo.set(files[0])
     else:
-        profile_combo.set("")
+        state["current_profile"] = "Profile"
+        profile_combo.set("Profile")
 
 
 def toggle_lang():
@@ -445,98 +437,309 @@ def set_theme(theme_name):
         apply_theme_and_lang()
 
 
+tooltip_win = None
+tooltip_frame = None
+tooltip_lbl = None
+_tooltip_after = None
+_tooltip_hide_after = None
+
+
+def init_tooltip():
+    global tooltip_win, tooltip_frame, tooltip_lbl
+    tooltip_win = tk.Toplevel(root)
+    tooltip_win.withdraw()
+    tooltip_win.overrideredirect(True)
+    try:
+        tooltip_win.attributes("-topmost", True)
+    except Exception:
+        pass
+
+    tooltip_frame = tk.Frame(tooltip_win, highlightthickness=1)
+    tooltip_frame.pack(fill=tk.BOTH, expand=True)
+
+    tooltip_lbl = tk.Label(
+        tooltip_frame,
+        text="",
+        font=("Arial", 8),
+        wraplength=250,
+        justify="left",
+        padx=8,
+        pady=5,
+    )
+    tooltip_lbl.pack(fill=tk.BOTH, expand=True)
+
+
+def hide_tooltip():
+    global _tooltip_after, _tooltip_hide_after
+    if _tooltip_after:
+        try:
+            root.after_cancel(_tooltip_after)
+        except Exception:
+            pass
+        _tooltip_after = None
+    if _tooltip_hide_after:
+        try:
+            root.after_cancel(_tooltip_hide_after)
+        except Exception:
+            pass
+        _tooltip_hide_after = None
+    if tooltip_win:
+        tooltip_win.withdraw()
+
+
+def show_tooltip(text):
+    global _tooltip_after, _tooltip_hide_after
+    if not tooltip_win or not text:
+        return
+    if _tooltip_after:
+        try:
+            root.after_cancel(_tooltip_after)
+        except Exception:
+            pass
+        _tooltip_after = None
+    if _tooltip_hide_after:
+        try:
+            root.after_cancel(_tooltip_hide_after)
+        except Exception:
+            pass
+        _tooltip_hide_after = None
+
+    t = THEMES[state["theme"]]
+    tooltip_frame.configure(bg=t["entry_bg"], highlightbackground=t["border"])
+    tooltip_lbl.configure(
+        text=text,
+        bg=t["entry_bg"],
+        fg=t["text"],
+    )
+
+    tooltip_win.update_idletasks()
+    tw = max(60, tooltip_win.winfo_reqwidth())
+    th = max(24, tooltip_win.winfo_reqheight())
+
+    px = root.winfo_pointerx()
+    py = root.winfo_pointery()
+    sw = root.winfo_screenwidth()
+    sh = root.winfo_screenheight()
+
+    tx = px - tw // 2
+    ty = py - th - 16
+
+    tx = max(8, min(tx, sw - tw - 8))
+    if ty < 8:
+        ty = py + 20
+        if ty + th > sh - 8:
+            ty = max(8, sh - th - 8)
+
+    tooltip_win.geometry(f"+{int(tx)}+{int(ty)}")
+    tooltip_win.deiconify()
+    tooltip_win.lift()
+
+    _tooltip_after = root.after(3500, hide_tooltip)
+
+
+def schedule_hide_tooltip():
+    global _tooltip_hide_after
+    if _tooltip_hide_after:
+        try:
+            root.after_cancel(_tooltip_hide_after)
+        except Exception:
+            pass
+    _tooltip_hide_after = root.after(180, hide_tooltip)
+
+
 def apply_theme_and_lang():
     t = THEMES[state["theme"]]
     l = LOCALES[state["lang"]]
 
     root.title(l["title"])
     root.configure(bg=t["bg"])
-    left_frame.configure(bg=t["bg"])
-    right_frame.configure(bg=t["bg"])
-    bottom_frame.configure(bg=t["panel_bg"])
-    status_label.configure(bg=t["panel_bg"])
-    lang_btn.configure(text=state["lang"], bg=t["entry_bg"], fg=t["text"], activebackground=t["border"])
+    card_frame.configure(bg=t["panel_bg"], highlightbackground=t["card_border"])
+    content_frame.configure(bg=t["panel_bg"])
+    bottom_frame.configure(bg=t["bg"])
+    status_label.configure(bg=t["bg"])
 
-    for lbl in section_labels:
-        lbl.configure(bg=t["bg"], fg=t["accent"])
-    for lbl in text_labels:
-        lbl.configure(bg=t["bg"], fg=t["text"])
-    for lbl in muted_labels:
-        lbl.configure(bg=t["bg"], fg=t["muted"])
-    for frm in bg_frames:
-        frm.configure(bg=t["bg"])
-    for brd in border_frames:
-        brd.configure(bg=t["border"])
-    for ent in all_entries:
-        ent.configure(bg=t["bg"], fg=t["text"], insertbackground=t["text"])
-    for h_btn in help_buttons:
-        h_btn.configure(bg=t["bg"], fg=t["muted"], activebackground=t["bg"], activeforeground=t["accent"])
-
-    hotkey_btn.configure(
-        text=f"[{state['hotkey'].upper()}]",
-        bg=t["bg"],
+    lang_btn.configure(
+        text="RU" if state["lang"] == "EN" else "EN",
+        bg=t["panel_bg"],
         fg=t["hotkey"],
-        activebackground=t["bg"],
+        activebackground=t["panel_bg"],
         activeforeground=t["accent"],
     )
-    btn_load.configure(text=l["btn_load"], bg=t["entry_bg"], fg=t["text"], activebackground=t["border"])
-    btn_save.configure(text=l["btn_save"], bg=t["accent"], fg="#ffffff", activebackground=t["accent_hover"])
+
+    dot_specs = [
+        ("dark", "#14171c", "#8b949e"),
+        ("light", "#ffffff", "#8b949e"),
+        ("pink", "#df6288", "#8b949e"),
+    ]
+    for mode, fill_col, out_col in dot_specs:
+        cv = theme_canvases[mode]
+        cv.configure(bg=t["panel_bg"], highlightbackground=t["panel_bg"])
+        cv.delete("all")
+        is_active = (state["theme"] == mode)
+        outline = t["text"] if is_active else out_col
+        width = 2 if is_active else 1
+        cv.create_oval(3, 3, 15, 15, fill=fill_col, outline=outline, width=width)
+
+    for lbl in section_labels:
+        lbl.configure(bg=t["panel_bg"], fg=t["hotkey"])
+    for lbl in text_labels:
+        lbl.configure(bg=t["panel_bg"], fg=t["text"])
+    for lbl in muted_labels:
+        lbl.configure(bg=t["panel_bg"], fg=t["muted"])
+    for frm in bg_frames:
+        frm.configure(bg=t["panel_bg"])
+    for sep in separators:
+        sep.configure(bg=t["card_border"])
+
+    for wrap, box, ent, flbl in float_entries:
+        wrap.configure(bg=t["panel_bg"])
+        box.configure(bg=t["entry_bg"], highlightbackground=t["border"])
+        ent.configure(bg=t["entry_bg"], fg=t["text"], insertbackground=t["text"])
+        flbl.configure(bg=t["panel_bg"], fg=t["muted"])
+
+    for h_btn in help_buttons:
+        h_btn.configure(
+            bg=t["panel_bg"],
+            fg=t["muted"],
+            activebackground=t["panel_bg"],
+            activeforeground=t["hotkey"],
+        )
+
+    hotkey_brd.configure(bg=t["border"])
+    hotkey_btn.configure(
+        text=f"{l['lbl_hotkey']}: [{state['hotkey'].upper()}]",
+        bg=t["entry_bg"],
+        fg=t["hotkey"],
+        activebackground=t["entry_bg"],
+        activeforeground=t["accent"],
+    )
+
+    refresh_canvas.configure(bg=t["panel_bg"], highlightbackground=t["panel_bg"])
+    draw_refresh_icon(t["hotkey"])
+
+    btn_save.configure(
+        text=f"💾  {l['btn_save']}",
+        bg=t["accent"],
+        fg="#ffffff",
+        activebackground=t["accent_hover"],
+    )
 
     sec_capture_lbl.config(text=l["sec_capture"])
     sec_control_lbl.config(text=l["sec_control"])
     sec_timings_lbl.config(text=l["sec_timings"])
-    sec_profile_lbl.config(text=l["sec_profile"])
 
-    x_lbl.config(text=l["lbl_x"])
-    y_lbl.config(text=l["lbl_y"])
-    hk_lbl.config(text=l["lbl_hotkey"])
     react_lbl.config(text=l["lbl_reaction"])
     press_lbl.config(text=l["lbl_press"])
     gcd_lbl.config(text=l["lbl_gcd"])
     safety_lbl.config(text=l["lbl_safety"])
 
-    r_min_sub.config(text=l["lbl_min"])
-    r_max_sub.config(text=l["lbl_max"])
-    p_min_sub.config(text=l["lbl_min"])
-    p_max_sub.config(text=l["lbl_max"])
-    g_min_sub.config(text=l["lbl_min"])
-    g_max_sub.config(text=l["lbl_max"])
+    credits_btn.configure(
+        bg=t["bg"],
+        fg=t["muted"],
+        activebackground=t["bg"],
+        activeforeground=t["text"],
+    )
 
-    tooltip_bar.configure(bg=t["entry_bg"], fg=t["muted"])
-    credits_btn.configure(bg=t["bg"], fg=t["muted"], activebackground=t["bg"], activeforeground=t["text"])
+    root.option_add("*TCombobox*Listbox.background", t["entry_bg"])
+    root.option_add("*TCombobox*Listbox.foreground", t["text"])
+    root.option_add("*TCombobox*Listbox.selectBackground", t["accent"])
+    root.option_add("*TCombobox*Listbox.selectForeground", "#ffffff")
 
     style.configure(
         "Bot.TCombobox",
         fieldbackground=t["entry_bg"],
         background=t["entry_bg"],
         foreground=t["text"],
-        bordercolor=t["border"],
         arrowcolor=t["text"],
+        bordercolor=t["border"],
+        lightcolor=t["entry_bg"],
+        darkcolor=t["entry_bg"],
+        selectbackground=t["entry_bg"],
+        selectforeground=t["text"],
+        padding=(8, 6),
     )
+    style.map(
+        "Bot.TCombobox",
+        fieldbackground=[("readonly", t["entry_bg"]), ("disabled", t["entry_bg"])],
+        foreground=[("readonly", t["text"]), ("disabled", t["muted"])],
+        selectbackground=[("readonly", t["entry_bg"])],
+        selectforeground=[("readonly", t["text"])],
+        background=[("active", t["entry_bg"]), ("readonly", t["entry_bg"])],
+        arrowcolor=[("active", t["accent"]), ("readonly", t["text"])],
+        bordercolor=[("focus", t["accent"]), ("!focus", t["border"])],
+        lightcolor=[("readonly", t["entry_bg"])],
+        darkcolor=[("readonly", t["entry_bg"])],
+    )
+
     update_status_ui()
 
 
-def show_tooltip(text):
-    tooltip_var.set(text)
+def draw_refresh_icon(color):
+    refresh_canvas.delete("all")
+    refresh_canvas.create_arc(
+        4, 4, 18, 18,
+        start=45,
+        extent=280,
+        style=tk.ARC,
+        outline=color,
+        width=2,
+    )
+    refresh_canvas.create_polygon(
+        16, 3, 20, 7, 14, 8,
+        fill=color,
+        outline=color,
+    )
 
 
-def create_box_entry(parent, default_val, width=7, justify="left"):
-    brd = tk.Frame(parent, bg=THEMES["pink"]["border"], padx=1, pady=1)
-    border_frames.append(brd)
+def create_float_entry(parent, float_label, default_val, width=6):
+    wrap = tk.Frame(parent, bg=THEMES["dark"]["panel_bg"])
+
+    box = tk.Frame(
+        wrap,
+        bg=THEMES["dark"]["entry_bg"],
+        highlightthickness=1,
+        highlightbackground=THEMES["dark"]["border"],
+    )
+    box.pack(fill=tk.BOTH, expand=True, pady=(10, 0))
+
     ent = tk.Entry(
-        brd,
+        box,
         width=width,
-        bg=THEMES["pink"]["bg"],
-        fg=THEMES["pink"]["text"],
-        insertbackground=THEMES["pink"]["text"],
+        bg=THEMES["dark"]["entry_bg"],
+        fg=THEMES["dark"]["text"],
+        insertbackground=THEMES["dark"]["text"],
         borderwidth=0,
-        font=("Arial", 10),
-        justify=justify,
+        highlightthickness=0,
+        font=("Arial", 9),
+        justify="left",
     )
     ent.insert(0, str(default_val))
-    ent.pack(ipady=3, ipadx=4)
-    all_entries.append(ent)
-    return brd, ent
+    ent.pack(fill=tk.BOTH, expand=True, padx=8, pady=(5, 4))
+
+    flbl = tk.Label(
+        wrap,
+        text=float_label,
+        font=("Arial", 7),
+        bg=THEMES["dark"]["panel_bg"],
+        fg=THEMES["dark"]["muted"],
+    )
+    flbl.place(x=8, y=0)
+
+    def on_focus_in(event=None):
+        t = THEMES[state["theme"]]
+        box.configure(highlightbackground=t["accent"])
+
+    def on_focus_out(event=None):
+        t = THEMES[state["theme"]]
+        box.configure(highlightbackground=t["border"])
+
+    ent.bind("<FocusIn>", on_focus_in)
+    ent.bind("<FocusOut>", on_focus_out)
+
+    box.lift()
+    flbl.lift()
+    float_entries.append((wrap, box, ent, flbl))
+    return wrap, ent
 
 
 def create_help_btn(parent, hint_key):
@@ -546,18 +749,22 @@ def create_help_btn(parent, hint_key):
         font=("Arial", 8, "bold"),
         width=2,
         borderwidth=0,
+        highlightthickness=0,
         cursor="hand2",
-        command=lambda k=hint_key: show_tooltip(LOCALES[state["lang"]][k]),
     )
+    btn.configure(command=lambda k=hint_key: show_tooltip(LOCALES[state["lang"]][k]))
+    btn.bind("<Enter>", lambda e, k=hint_key: show_tooltip(LOCALES[state["lang"]][k]))
+    btn.bind("<Leave>", lambda e: schedule_hide_tooltip())
     help_buttons.append(btn)
     return btn
 
 
 root = tk.Tk()
 root.title("Nekit Pixel Bot")
-root.geometry("640x560")
-root.configure(bg=THEMES["pink"]["bg"])
-root.resizable(False, False)
+root.geometry("390x680")
+root.minsize(350, 620)
+root.configure(bg=THEMES["dark"]["bg"])
+root.resizable(True, True)
 
 style = ttk.Style(root)
 style.theme_use("clam")
@@ -566,242 +773,215 @@ section_labels = []
 text_labels = []
 muted_labels = []
 bg_frames = []
-border_frames = []
-all_entries = []
+separators = []
+float_entries = []
 help_buttons = []
+theme_canvases = {}
 
-left_frame = tk.Frame(root, bg=THEMES["pink"]["bg"])
-left_frame.place(relx=0.03, rely=0.02, relwidth=0.45, relheight=0.86)
+card_frame = tk.Frame(
+    root,
+    bg=THEMES["dark"]["panel_bg"],
+    highlightthickness=1,
+    highlightbackground=THEMES["dark"]["card_border"],
+)
+card_frame.pack(fill=tk.BOTH, expand=True, padx=14, pady=(12, 4))
 
-right_frame = tk.Frame(root, bg=THEMES["pink"]["bg"])
-right_frame.place(relx=0.52, rely=0.02, relwidth=0.45, relheight=0.86)
+content_frame = tk.Frame(card_frame, bg=THEMES["dark"]["panel_bg"])
+content_frame.pack(fill=tk.BOTH, expand=True, padx=18, pady=14)
 
-bottom_frame = tk.Frame(root, bg=THEMES["pink"]["panel_bg"])
-bottom_frame.place(relx=0, rely=0.88, relwidth=1.0, relheight=0.12)
-
-# --- Верхняя строка левой панели: темы и язык ---
-top_bar = tk.Frame(left_frame, bg=THEMES["pink"]["bg"])
-top_bar.pack(fill=tk.X, pady=(6, 4))
+top_bar = tk.Frame(content_frame, bg=THEMES["dark"]["panel_bg"])
+top_bar.pack(fill=tk.X, pady=(0, 10))
 bg_frames.append(top_bar)
+top_bar.grid_columnconfigure(0, weight=1)
 
-for mode, dot_color in [("pink", "#df6288"), ("dark", "#4ea8de"), ("light", "#cbd5e1")]:
-    dot = tk.Button(
-        top_bar,
-        text="●",
-        font=("Arial", 12),
-        fg=dot_color,
-        bg=THEMES["pink"]["bg"],
-        activebackground=THEMES["pink"]["bg"],
-        activeforeground=dot_color,
-        borderwidth=0,
+dots_frame = tk.Frame(top_bar, bg=THEMES["dark"]["panel_bg"])
+dots_frame.grid(row=0, column=0, sticky="w")
+bg_frames.append(dots_frame)
+
+for mode in ("dark", "light", "pink"):
+    cv = tk.Canvas(
+        dots_frame,
+        width=18,
+        height=18,
+        bg=THEMES["dark"]["panel_bg"],
+        highlightthickness=0,
         cursor="hand2",
-        command=lambda m=mode: set_theme(m),
     )
-    dot.pack(side=tk.LEFT, padx=(0, 4))
-    help_buttons.append(dot)
+    cv.pack(side=tk.LEFT, padx=(0, 5))
+    cv.bind("<Button-1>", lambda e, m=mode: set_theme(m))
+    theme_canvases[mode] = cv
 
 lang_btn = tk.Button(
     top_bar,
     text="RU",
-    font=("Arial", 8, "bold"),
-    width=4,
-    borderwidth=1,
-    relief="solid",
+    font=("Arial", 9, "bold"),
+    borderwidth=0,
+    highlightthickness=0,
     cursor="hand2",
     command=toggle_lang,
 )
-lang_btn.pack(side=tk.RIGHT)
+lang_btn.grid(row=0, column=1, sticky="e")
 
-# --- 1. ЗАХВАТ ЭКРАНА ---
-cap_hdr = tk.Frame(left_frame, bg=THEMES["pink"]["bg"])
-cap_hdr.pack(fill=tk.X, pady=(6, 4))
+prof_row = tk.Frame(content_frame, bg=THEMES["dark"]["panel_bg"])
+prof_row.pack(fill=tk.X, pady=(0, 10))
+bg_frames.append(prof_row)
+prof_row.grid_columnconfigure(0, weight=1)
+
+profile_combo = ttk.Combobox(prof_row, style="Bot.TCombobox", state="readonly", font=("Arial", 9))
+profile_combo.grid(row=0, column=0, sticky="ew")
+profile_combo.bind("<<ComboboxSelected>>", on_combo_select)
+
+refresh_canvas = tk.Canvas(
+    prof_row,
+    width=24,
+    height=24,
+    bg=THEMES["dark"]["panel_bg"],
+    highlightthickness=0,
+    cursor="hand2",
+)
+refresh_canvas.grid(row=0, column=1, padx=(10, 0))
+refresh_canvas.bind("<Button-1>", lambda e: refresh_profile_combo())
+
+sep1 = tk.Frame(content_frame, height=1, bg=THEMES["dark"]["card_border"])
+sep1.pack(fill=tk.X, pady=(0, 12))
+separators.append(sep1)
+
+cap_hdr = tk.Frame(content_frame, bg=THEMES["dark"]["panel_bg"])
+cap_hdr.pack(fill=tk.X, pady=(0, 4))
 bg_frames.append(cap_hdr)
-sec_capture_lbl = tk.Label(cap_hdr, text="1. ЗАХВАТ ЭКРАНА", font=("Arial", 10, "bold"))
+
+sec_capture_lbl = tk.Label(cap_hdr, text="1. SCREEN CAPTURE", font=("Arial", 9, "bold"))
 sec_capture_lbl.pack(side=tk.LEFT)
 section_labels.append(sec_capture_lbl)
-create_help_btn(cap_hdr, "h_cap").pack(side=tk.RIGHT)
+create_help_btn(cap_hdr, "h_cap").pack(side=tk.LEFT, padx=(6, 0))
 
-xy_row = tk.Frame(left_frame, bg=THEMES["pink"]["bg"])
-xy_row.pack(fill=tk.X, pady=(0, 8))
+xy_row = tk.Frame(content_frame, bg=THEMES["dark"]["panel_bg"])
+xy_row.pack(fill=tk.X, pady=(0, 10))
 bg_frames.append(xy_row)
+xy_row.grid_columnconfigure(0, weight=1, uniform="xy")
+xy_row.grid_columnconfigure(1, weight=1, uniform="xy")
 
-x_lbl = tk.Label(xy_row, text="X", font=("Arial", 9))
-x_lbl.pack(side=tk.LEFT)
-muted_labels.append(x_lbl)
-x_brd, x_entry = create_box_entry(xy_row, 1, width=6, justify="center")
-x_brd.pack(side=tk.LEFT, padx=(4, 14))
+x_wrap, x_entry = create_float_entry(xy_row, "X", "1", width=6)
+x_wrap.grid(row=0, column=0, sticky="ew", padx=(0, 8))
 
-y_lbl = tk.Label(xy_row, text="Y", font=("Arial", 9))
-y_lbl.pack(side=tk.LEFT)
-muted_labels.append(y_lbl)
-y_brd, y_entry = create_box_entry(xy_row, 1, width=6, justify="center")
-y_brd.pack(side=tk.LEFT, padx=(4, 0))
+y_wrap, y_entry = create_float_entry(xy_row, "Y", "1", width=6)
+y_wrap.grid(row=0, column=1, sticky="ew", padx=(8, 0))
 
-# --- 2. УПРАВЛЕНИЕ ---
-ctrl_hdr = tk.Frame(left_frame, bg=THEMES["pink"]["bg"])
-ctrl_hdr.pack(fill=tk.X, pady=(6, 4))
+ctrl_hdr = tk.Frame(content_frame, bg=THEMES["dark"]["panel_bg"])
+ctrl_hdr.pack(fill=tk.X, pady=(0, 6))
 bg_frames.append(ctrl_hdr)
-sec_control_lbl = tk.Label(ctrl_hdr, text="2. УПРАВЛЕНИЕ", font=("Arial", 10, "bold"))
+
+sec_control_lbl = tk.Label(ctrl_hdr, text="2. CONTROL", font=("Arial", 9, "bold"))
 sec_control_lbl.pack(side=tk.LEFT)
 section_labels.append(sec_control_lbl)
-create_help_btn(ctrl_hdr, "h_ctrl").pack(side=tk.RIGHT)
+create_help_btn(ctrl_hdr, "h_ctrl").pack(side=tk.LEFT, padx=(6, 0))
 
-hk_row = tk.Frame(left_frame, bg=THEMES["pink"]["bg"])
-hk_row.pack(fill=tk.X, pady=(0, 8))
+hk_row = tk.Frame(content_frame, bg=THEMES["dark"]["panel_bg"])
+hk_row.pack(fill=tk.X, pady=(0, 12))
 bg_frames.append(hk_row)
-hk_lbl = tk.Label(hk_row, text="Старт/Стоп", font=("Arial", 10))
-hk_lbl.pack(side=tk.LEFT)
-text_labels.append(hk_lbl)
 
-hk_brd = tk.Frame(hk_row, bg=THEMES["pink"]["border"], padx=1, pady=1)
-hk_brd.pack(side=tk.LEFT, padx=12)
-border_frames.append(hk_brd)
+hotkey_brd = tk.Frame(hk_row, bg=THEMES["dark"]["border"], padx=1, pady=1)
+hotkey_brd.pack(side=tk.LEFT)
+
 hotkey_btn = tk.Button(
-    hk_brd,
-    text="[F6]",
+    hotkey_brd,
+    text="HOTKEY: [F6]",
     font=("Arial", 9, "bold"),
-    width=8,
+    padx=18,
+    pady=5,
     borderwidth=0,
+    highlightthickness=0,
     cursor="hand2",
     command=record_hotkey,
 )
-hotkey_btn.pack(ipady=1)
+hotkey_btn.pack()
 
-# --- 4. ПРОФИЛЬ ---
-sec_profile_lbl = tk.Label(left_frame, text="4. ПРОФИЛЬ", font=("Arial", 10, "bold"))
-sec_profile_lbl.pack(anchor=tk.W, pady=(8, 4))
-section_labels.append(sec_profile_lbl)
-
-profile_combo = ttk.Combobox(left_frame, style="Bot.TCombobox", state="readonly")
-profile_combo.pack(fill=tk.X, pady=(0, 6))
-profile_combo.bind("<<ComboboxSelected>>", on_combo_select)
-
-prof_btns = tk.Frame(left_frame, bg=THEMES["pink"]["bg"])
-prof_btns.pack(fill=tk.X)
-bg_frames.append(prof_btns)
-
-btn_load = tk.Button(
-    prof_btns,
-    text="Загрузить",
-    borderwidth=1,
-    relief="solid",
-    cursor="hand2",
-    command=load_profile_dialog,
-)
-btn_load.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 4), ipady=3)
-
-btn_save = tk.Button(
-    prof_btns,
-    text="Сохранить",
-    borderwidth=0,
-    cursor="hand2",
-    command=save_profile_dialog,
-)
-btn_save.pack(side=tk.LEFT, fill=tk.X, expand=True, ipady=4)
-
-# --- ПРАВАЯ ПАНЕЛЬ: 3. ТАЙМИНГИ ---
-tim_hdr = tk.Frame(right_frame, bg=THEMES["pink"]["bg"])
-tim_hdr.pack(fill=tk.X, pady=(6, 6))
+tim_hdr = tk.Frame(content_frame, bg=THEMES["dark"]["panel_bg"])
+tim_hdr.pack(fill=tk.X, pady=(0, 6))
 bg_frames.append(tim_hdr)
-sec_timings_lbl = tk.Label(tim_hdr, text="3. ТАЙМИНГИ (СЕК)", font=("Arial", 10, "bold"))
+
+sec_timings_lbl = tk.Label(tim_hdr, text="3. TIMINGS (SEC)", font=("Arial", 9, "bold"))
 sec_timings_lbl.pack(side=tk.LEFT)
 section_labels.append(sec_timings_lbl)
 
+timings_frame = tk.Frame(content_frame, bg=THEMES["dark"]["panel_bg"])
+timings_frame.pack(fill=tk.X, pady=(0, 6))
+bg_frames.append(timings_frame)
+timings_frame.grid_columnconfigure(1, weight=1, uniform="tim")
+timings_frame.grid_columnconfigure(2, weight=1, uniform="tim")
 
-def add_min_max_row(parent, title_lbl_ref, default_title, min_sub_ref, max_sub_ref, v_min, v_max, hint_key):
-    hdr = tk.Frame(parent, bg=THEMES["pink"]["bg"])
-    hdr.pack(fill=tk.X, pady=(4, 2))
-    bg_frames.append(hdr)
-    lbl = tk.Label(hdr, text=default_title, font=("Arial", 10))
-    lbl.pack(side=tk.LEFT)
+
+def add_timing_row(parent, row_idx, title_text, v_min, v_max, hint_key):
+    lbl = tk.Label(parent, text=title_text, font=("Arial", 9), anchor="w")
+    lbl.grid(row=row_idx, column=0, sticky="w", padx=(0, 6), pady=(0, 6))
     text_labels.append(lbl)
-    create_help_btn(hdr, hint_key).pack(side=tk.RIGHT)
 
-    row = tk.Frame(parent, bg=THEMES["pink"]["bg"])
-    row.pack(fill=tk.X, pady=(0, 6))
-    bg_frames.append(row)
+    b1, e1 = create_float_entry(parent, "Min", v_min, width=6)
+    b1.grid(row=row_idx, column=1, sticky="ew", padx=(0, 6), pady=(0, 6))
 
-    s_min = tk.Label(row, text="Min", font=("Arial", 8))
-    s_min.pack(side=tk.LEFT)
-    muted_labels.append(s_min)
-    b1, e1 = create_box_entry(row, v_min, width=6, justify="center")
-    b1.pack(side=tk.LEFT, padx=(3, 10))
+    b2, e2 = create_float_entry(parent, "Max", v_max, width=6)
+    b2.grid(row=row_idx, column=2, sticky="ew", padx=(0, 4), pady=(0, 6))
 
-    s_max = tk.Label(row, text="Max", font=("Arial", 8))
-    s_max.pack(side=tk.LEFT)
-    muted_labels.append(s_max)
-    b2, e2 = create_box_entry(row, v_max, width=6, justify="center")
-    b2.pack(side=tk.LEFT, padx=(3, 0))
-
-    return lbl, s_min, s_max, e1, e2
+    h_btn = create_help_btn(parent, hint_key)
+    h_btn.grid(row=row_idx, column=3, sticky="e", pady=(4, 6))
+    return lbl, e1, e2
 
 
-react_lbl = tk.Label(right_frame)
-press_lbl = tk.Label(right_frame)
-gcd_lbl = tk.Label(right_frame)
-r_min_sub = tk.Label(right_frame)
-r_max_sub = tk.Label(right_frame)
-p_min_sub = tk.Label(right_frame)
-p_max_sub = tk.Label(right_frame)
-g_min_sub = tk.Label(right_frame)
-g_max_sub = tk.Label(right_frame)
-
-react_lbl, r_min_sub, r_max_sub, r_min_entry, r_max_entry = add_min_max_row(
-    right_frame, None, "Реакция", None, None, "0.03", "0.07", "h_react"
+react_lbl, r_min_entry, r_max_entry = add_timing_row(
+    timings_frame, 0, "Reaction", "0.14", "0.24", "h_react"
 )
-press_lbl, p_min_sub, p_max_sub, p_min_entry, p_max_entry = add_min_max_row(
-    right_frame, None, "Нажатие", None, None, "0.03", "0.06", "h_pr"
+press_lbl, p_min_entry, p_max_entry = add_timing_row(
+    timings_frame, 1, "Press", "0.06", "0.11", "h_pr"
 )
-gcd_lbl, g_min_sub, g_max_sub, g_min_entry, g_max_entry = add_min_max_row(
-    right_frame, None, "ГКД", None, None, "0.1", "0.2", "h_g"
+gcd_lbl, g_min_entry, g_max_entry = add_timing_row(
+    timings_frame, 2, "GCD", "0.65", "0.85", "h_g"
 )
 
-sf_hdr = tk.Frame(right_frame, bg=THEMES["pink"]["bg"])
-sf_hdr.pack(fill=tk.X, pady=(4, 2))
-bg_frames.append(sf_hdr)
-safety_lbl = tk.Label(sf_hdr, text="Защита (мс)", font=("Arial", 10))
-safety_lbl.pack(side=tk.LEFT)
+safety_lbl = tk.Label(timings_frame, text="Safety", font=("Arial", 9), anchor="w")
+safety_lbl.grid(row=3, column=0, sticky="w", padx=(0, 6))
 text_labels.append(safety_lbl)
-create_help_btn(sf_hdr, "h_sf").pack(side=tk.RIGHT)
 
-sf_row = tk.Frame(right_frame, bg=THEMES["pink"]["bg"])
-sf_row.pack(fill=tk.X, pady=(0, 6))
-bg_frames.append(sf_row)
-sf_brd, safety_entry = create_box_entry(sf_row, "50", width=10, justify="center")
-sf_brd.pack(side=tk.LEFT)
+sf_wrap, safety_entry = create_float_entry(timings_frame, "Safety", "75", width=10)
+sf_wrap.grid(row=3, column=1, columnspan=2, sticky="ew", padx=(0, 4))
 
-tooltip_var = tk.StringVar(value="")
-tooltip_bar = tk.Label(
-    right_frame,
-    textvariable=tooltip_var,
-    font=("Arial", 8),
-    wraplength=275,
-    justify="left",
-    padx=6,
-    pady=4,
-)
-tooltip_bar.pack(fill=tk.X, side=tk.BOTTOM, pady=(4, 0))
+create_help_btn(timings_frame, "h_sf").grid(row=3, column=3, sticky="e", pady=(4, 0))
 
-credits_btn = tk.Button(
-    left_frame,
-    text="Dev: omgcast",
-    font=("Arial", 8),
+btn_save = tk.Button(
+    content_frame,
+    text="💾  SAVE AS...",
+    font=("Arial", 9, "bold"),
     borderwidth=0,
+    highlightthickness=0,
     cursor="hand2",
-    command=lambda: webbrowser.open("https://github.com/omgcast"),
+    pady=8,
+    command=save_profile_dialog,
 )
-credits_btn.pack(side=tk.BOTTOM, anchor=tk.W, pady=(0, 2))
+btn_save.pack(side=tk.BOTTOM, fill=tk.X, pady=(10, 0))
 
-# --- НИЖНЯЯ ПАНЕЛЬ ---
+bottom_frame = tk.Frame(root, bg=THEMES["dark"]["bg"])
+bottom_frame.pack(fill=tk.X, pady=(2, 8))
+
 status_label = tk.Label(
     bottom_frame,
     text="BOT STOPPED",
-    bg=THEMES["pink"]["panel_bg"],
-    fg=THEMES["pink"]["status_off"],
-    font=("Arial", 16, "bold"),
+    bg=THEMES["dark"]["bg"],
+    fg=THEMES["dark"]["status_off"],
+    font=("Arial", 14, "bold"),
 )
-status_label.pack(expand=True)
+status_label.pack(pady=(2, 4))
 
+credits_btn = tk.Button(
+    bottom_frame,
+    text="Dev: omgcast",
+    font=("Arial", 8),
+    borderwidth=0,
+    highlightthickness=0,
+    cursor="hand2",
+    command=lambda: webbrowser.open("https://github.com/omgcast"),
+)
+credits_btn.pack()
+
+init_tooltip()
 refresh_profile_combo()
 apply_theme_and_lang()
 apply_hotkey()
