@@ -50,7 +50,10 @@ Added support/preset for **Midnight 12.0.7** using **JustAC (Just Assisted Comba
 
 Добавлена поддержка/вариант под **Midnight 12.0.7** на базе **JustAC (Just Assisted Combat)**:
 - **Работает:** ротация и прерывания (интерапты).
-- **Не реализовано:** сейвы / дефы бот не прожимает! Отключите отображение сейвоф / дефов в аддоне Just Assisted Combat! 
+- **Не реализовано:** сейвы / дефы бот не прожимает! Отключите отображение сейвоф / дефов в аддоне Just Assisted Combat!
+- 
+---
+
 **Внешний Pixel Bot для пиратских серверов WoW (бета-версия) на основе Hekili (а также вариант под Midnight 12.0.7 на базе JustAC / Just Assisted Combat).**
 
 
