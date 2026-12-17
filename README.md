@@ -21,7 +21,7 @@
 
 Added support/preset for **Midnight 12.0.7** using **JustAC (Just Assisted Combat)**:
 - **Included:** combat rotation and interrupts (`interrupts`).
-- **Not included:** defensives (`defensives` are not handled/configured).
+- **Not included:** defensives (`defensives` are not handled/configured). Disable defensives in Just Assisted Combat addon!
 ###  Requirements
 1. [**Logitech G HUB**](https://www.logitechg.com/en-us/software/ghub)  OR  [use search](https://www.google.com/search?q=Logitech+G+HUB+Download) installed (needed for drivers). The app itself can be closed. `tested on version 2025.9.814157`
 2. **Windowed** or **Windowed (Fullscreen)** mode in WoW.
@@ -53,7 +53,7 @@ Added support/preset for **Midnight 12.0.7** using **JustAC (Just Assisted Comba
 
 Добавлена поддержка/вариант под **Midnight 12.0.7** на базе **JustAC (Just Assisted Combat)**:
 - **Работает:** ротация и прерывания (интерапты).
-- **Не реализовано:** сейвы / дефы (прожимаются вручную).
+- **Не реализовано:** сейвы / дефы бот не прожимает! Отключите отображение сейвоф / дефов в аддоне Just Assisted Combat! 
 **Внешний Pixel Bot для пиратских серверов WoW (бета-версия) на основе Hekili (а также вариант под Midnight 12.0.7 на базе JustAC / Just Assisted Combat).**
 
 ###  Требования
